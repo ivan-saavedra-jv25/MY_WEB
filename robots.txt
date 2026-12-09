@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ivan-saavedra-jv25.github.io/MY_WEB/sitemap.xml
