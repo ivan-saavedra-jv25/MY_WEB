@@ -1,6 +1,6 @@
 # Portafolio de Iván Saavedra
 
-Portafolio profesional de **Iván Saavedra**, Ingeniero en Informática y Full-Stack Developer (Laravel, Java/Spring Boot, Python, React). Sitio estático publicado en GitHub Pages: [ivan-saavedra-jv25.github.io/MY_WEB](https://ivan-saavedra-jv25.github.io/MY_WEB/) · [GitHub](https://github.com/ivan-saavedra-jv25).
+Portafolio profesional de **Iván Saavedra**, Full-Stack Developer y Software Engineer, Ingeniero en Informática (Laravel, Java/Spring Boot, Python, React). Sitio estático publicado en GitHub Pages: [ivan-saavedra-jv25.github.io/MY_WEB](https://ivan-saavedra-jv25.github.io/MY_WEB/) · [GitHub](https://github.com/ivan-saavedra-jv25).
 
 Sitio estático (HTML5, CSS3 y JavaScript vanilla). Sin frameworks ni build. La única dependencia remota es Google Tag Manager (`GTM-MP4WDPLJ`, en el `<head>` de `index.html`), usado para analítica.
 

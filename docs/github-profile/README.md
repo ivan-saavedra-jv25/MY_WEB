@@ -1,7 +1,7 @@
 <!-- Copia este archivo como README.md en el repositorio ivan-saavedra-jv25/ivan-saavedra-jv25 -->
 # Hola, soy Iván Saavedra 👋
 
-**Ingeniero en Informática · Full-Stack Developer** con más de 8 años de experiencia construyendo aplicaciones web, ERP y servicios backend para entornos productivos exigentes, incluido el sector bancario. Vivo en Quilicura, Chile 🇨🇱.
+**Full-Stack Developer · Software Engineer** (Ingeniero en Informática) con más de 8 años de experiencia construyendo aplicaciones web, ERP y servicios backend para entornos productivos exigentes, incluido el sector bancario. Santiago, Chile 🇨🇱.
 
 🌐 **Portafolio:** [ivan-saavedra-jv25.github.io/MY_WEB](https://ivan-saavedra-jv25.github.io/MY_WEB/)
 ✉️ **Contacto:** [ivanandres.hj@gmail.com](mailto:ivanandres.hj@gmail.com)
