@@ -2,10 +2,10 @@
 
 Portafolio profesional de **Iván Saavedra**, Full-Stack Developer y Software Engineer, Ingeniero en Informática (Laravel, Java/Spring Boot, Python, React). Sitio estático publicado en GitHub Pages: [ivan-saavedra-jv25.github.io/MY_WEB](https://ivan-saavedra-jv25.github.io/MY_WEB/) · [GitHub](https://github.com/ivan-saavedra-jv25).
 
-Sitio estático (HTML5, CSS3 y JavaScript vanilla). Sin frameworks ni build. La única dependencia remota es Google Tag Manager (`GTM-MP4WDPLJ`, en el `<head>` de `index.html`), usado para analítica.
+Sitio estático (HTML5, CSS3 y JavaScript vanilla). Sin frameworks; el único paso de build es un prerender que escribe el contenido en `index.html` (ver SEO). La única dependencia remota es Google Tag Manager (`GTM-MP4WDPLJ`, en el `<head>` de `index.html`), usado para analítica.
 
 ## Ejecutar
-El contenido se lee desde archivos JSON con `fetch`, por lo que **no funciona abriendo `index.html` con doble clic** (el navegador bloquea `file://`). Sirve la carpeta con cualquier servidor estático:
+El HTML ya incluye el contenido prerenderizado (ver SEO), y `main.js` lo vuelve a pintar desde los JSON con `fetch`, por lo que **no funciona abriendo `index.html` con doble clic** (el navegador bloquea `file://`). Sirve la carpeta con cualquier servidor estático:
 
 ```
 python -m http.server 8765
@@ -23,23 +23,34 @@ Cada área tiene su propio JSON; para cambiar un listado, edita solo ese archivo
 | `projects.json` | Proyectos destacados y secundarios |
 | `experience.json` | Línea de tiempo (cada trabajo con `start` y `end` en formato `AAAA-MM`; `end: null` = actual). De aquí se **calculan** los años de experiencia y la cantidad de empresas |
 | `education.json` | Título y enlace a la carpeta de certificados en Drive (la lista de certificados está en `assets/certificados/certificados.json`) |
-| `contact.json` | Lista de contacto y enlaces del hero |
+| `contact.json` | Lista de contacto (GitHub, LinkedIn, correo, teléfono) y enlaces del hero |
 | `repos.json` | Cuentas de GitHub, tamaño de página y exclusión de forks |
 
 Las cifras calculadas (años = meses desde el inicio más antiguo hasta hoy, en años completos; empresas = nombres distintos) se insertan donde el HTML tiene `data-stat="years"` o `data-stat="companies"`, y en los textos de los JSON con `{years}` / `{companies}`.
 
 Los iconos se indican por id del sprite en `index.html` (por ejemplo `i-mail`).
 
+## SEO y contenido indexable
+- **Sin depender de JavaScript:** `scripts/prerender.mjs` escribe en `index.html` (entre marcadores `<!--ssr:nombre-->…<!--/ssr:nombre-->`) lo que `main.js` pinta desde `data/*.json`: años y empresas, sobre mí, stack, formación, proyectos, experiencia, contacto y repositorios. Es idempotente. Ejecútalo con `node scripts/prerender.mjs` tras editar `data/*.json`; el workflow de despliegue lo corre antes de publicar (los años se recalculan en el cron diario).
+- **Head:** title, description, canonical, robots, Open Graph, Twitter Card y JSON-LD `Person` están en el `<head>` de `index.html`. El "más de 8 años" del head es texto fijo: actualízalo a mano cuando cambie.
+- **Imagen social:** `assets/images/og-image.png` (1200×630).
+- **`robots.txt` y `sitemap.xml`** en la raíz. Tras desplegar, envía el sitemap en Google Search Console.
+- **Enlaces sociales permanentes:** GitHub, LinkedIn y correo están en el HTML (hero, contacto y pie de página), no solo en el JS.
+- **Experiencia:** `js/experience.js` calcula años y empresas; lo usan el navegador, el prerender y las pruebas.
+
 ## Estructura
 ```
 index.html              Estructura y contenido
 css/styles.css          Tokens (:root), componentes, responsive, reduced-motion
 scripts/fetch-repos.mjs  Genera data/repos-list.json en el CI
+scripts/prerender.mjs   Escribe el contenido de data/*.json en index.html
+robots.txt, sitemap.xml SEO
 tests/                   Pruebas (node --test)
 .github/workflows/      Despliegue a GitHub Pages
+js/experience.js        Cálculo de años de experiencia y empresas
 js/certificates.js      Ordena los certificados y arma sus enlaces
 js/main.js              Tema claro/oscuro, menú móvil, enlace activo, reveal, volver arriba
-assets/images/logo.svg  Logo / favicon
+assets/images/         logo.svg (favicon) y og-image.png
 assets/certificados/    certificados.json y miniaturas .webp (el PDF está en Drive)
 ```
 
@@ -54,7 +65,7 @@ assets/certificados/    certificados.json y miniaturas .webp (el PDF está en Dr
 2. Guarda la miniatura en `assets/certificados/` en formato `.webp` (`cwebp -q 85 imagen.png -o imagen.webp`).
 3. Agrega la entrada en `assets/certificados/certificados.json` con `title`, `issuer`, `date`, `hours`, `type`, `thumbnail` (nombre del `.webp`) y `driveId`. Sin `driveId` se muestra solo la imagen, sin enlace.
 
-Pruebas: `node --test tests/*.test.mjs`.
+Pruebas: `node --test tests/*.mjs`.
 
 Al hacer clic, el certificado se abre en un visor modal (iframe de `drive.google.com/file/d/<driveId>/preview`, cierra con Esc, la X o clic fuera) con un botón "Abrir en Drive"; Ctrl/Cmd+clic lo abre directo en Drive.
 
@@ -68,7 +79,6 @@ Las cuentas se definen en `data/repos.json` (también `excludeForks` y `pageSize
 
 ## Datos pendientes (no figuran en el CV, por eso no se incluyeron)
 - Foto profesional (el hero usa una composición gráfica en CSS).
-- Perfil de LinkedIn u otras redes.
 - Capturas reales o demos de los proyectos (se usan iconos ilustrativos).
 - Nombre del banco del LMS (el CV solo indica "importante banco de Chile").
 - Testimonios, métricas de clientes o porcentajes de habilidad.

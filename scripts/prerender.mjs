@@ -4,6 +4,7 @@
 // Uso: node scripts/prerender.mjs   (el workflow lo ejecuta antes de publicar)
 import { readFile, writeFile } from 'node:fs/promises';
 import '../js/certificates.js';
+import '../js/experience.js';
 
 const root = new URL('../', import.meta.url);
 const read = async (path) => JSON.parse(await readFile(new URL(path, root), 'utf8'));
@@ -17,13 +18,6 @@ const chips = (items) => `<ul class="chips">${items.map((i) => `<li>${esc(i)}</l
 const MONTHS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 const parseMonth = (v) => { const [year, month] = v.split('-').map(Number); return { year, month }; };
 const formatMonth = (v) => { const { year, month } = parseMonth(v); return `${MONTHS[month - 1]}. ${year}`; };
-
-export function computeStats(jobs, now = new Date()) {
-  const first = jobs.map((j) => parseMonth(j.start))
-    .reduce((min, s) => (s.year * 12 + s.month < min.year * 12 + min.month ? s : min));
-  const months = (now.getFullYear() - first.year) * 12 + (now.getMonth() + 1 - first.month);
-  return { years: Math.max(0, Math.floor(months / 12)), companies: new Set(jobs.map((j) => j.company)).size };
-}
 
 const formatDate = (iso) => new Date(`${iso}T00:00:00Z`)
   .toLocaleDateString('es-CL', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
@@ -49,7 +43,7 @@ async function buildBlocks() {
   );
   const certs = await read('assets/certificados/certificados.json');
   const built = await readOptional('data/repos-list.json');
-  const stats = computeStats(experience.items);
+  const stats = globalThis.computeStats(experience.items);
   const fill = (t) => t.replace(/\{(\w+)\}/g, (m, k) => (k in stats ? stats[k] : m));
 
   const blocks = {
@@ -71,7 +65,7 @@ async function buildBlocks() {
   const repos = built?.repos ?? [];
   blocks['repos-grid'] = repos.slice(0, reposConfig.pageSize).map((r) => {
     const date = new Date(r.pushed).toLocaleDateString('es-CL', { year: 'numeric', month: 'short' });
-    return `<li class="card glass repo"><h4><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.name)}</a></h4><p>${esc(r.description || 'Sin descripción en GitHub.')}</p><p class="repo-meta">${esc(`${r.language || 'Sin lenguaje'} · ${r.owner} · ${date}`)}</p></li>`;
+    return `<li class="card glass repo"><h3><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.name)}</a></h3><p>${esc(r.description || 'Sin descripción en GitHub.')}</p><p class="repo-meta">${esc(`${r.language || 'Sin lenguaje'} · ${r.owner} · ${date}`)}</p></li>`;
   }).join('');
   blocks['repos-status'] = repos.length
     ? `${repos.length} repositorio${repos.length === 1 ? '' : 's'}.`

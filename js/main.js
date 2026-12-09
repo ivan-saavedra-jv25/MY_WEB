@@ -79,16 +79,6 @@ function formatMonth(value) {
   return `${MONTHS[month - 1]}. ${year}`;
 }
 
-function computeStats(jobs, now = new Date()) {
-  const starts = jobs.map((job) => parseMonth(job.start));
-  const first = starts.reduce((min, s) => (s.year * 12 + s.month < min.year * 12 + min.month ? s : min));
-  const months = (now.getFullYear() - first.year) * 12 + (now.getMonth() + 1 - first.month);
-  return {
-    years: Math.max(0, Math.floor(months / 12)),
-    companies: new Set(jobs.map((job) => job.company)).size,
-  };
-}
-
 function fill(text) {
   return text.replace(/\{(\w+)\}/g, (match, key) => (key in stats ? stats[key] : match));
 }
@@ -291,7 +281,7 @@ async function loadRepos(config) {
 function createRepoCard(repo) {
   const date = new Date(repo.pushed).toLocaleDateString('es-CL', { year: 'numeric', month: 'short' });
   return el('li', { class: 'card glass repo' },
-    el('h4', {}, el('a', { href: repo.url, text: repo.name, ...externalProps(true) })),
+    el('h3', {}, el('a', { href: repo.url, text: repo.name, ...externalProps(true) })),
     el('p', { text: repo.description || 'Sin descripción en GitHub.' }),
     el('p', { class: 'repo-meta', text: `${repo.language || 'Sin lenguaje'} · ${repo.owner} · ${date}` }),
   );
@@ -379,7 +369,7 @@ const CONTENT_SOURCES = [
 
 async function initContent() {
   try {
-    Object.assign(stats, computeStats((await loadJson('experience')).items));
+    Object.assign(stats, globalThis.computeStats((await loadJson('experience')).items));
     applyStats();
   } catch (error) {
     showDataError(error);
