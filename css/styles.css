@@ -306,6 +306,25 @@ section { padding-block: var(--space-3); }
 .degree div { display: grid; }
 .degree span { color: var(--text-muted); font-size: 0.85rem; }
 
+.cert-overview { margin-bottom: var(--space-4); }
+.cert-overview h3 { font-size: 1.05rem; }
+.cert-overview > p { font-size: 0.9rem; color: var(--text-muted); }
+.cert-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: var(--space-2); margin-top: var(--space-2); }
+.cert-summary li {
+  display: grid; grid-template-rows: 1fr auto auto auto; gap: 0.35rem;
+  padding: var(--space-2); border: 1px solid var(--border); border-radius: var(--radius-sm);
+}
+.cert-summary strong { font-size: 0.92rem; }
+.cert-hours { font-size: 1.6rem; font-weight: 800; line-height: 1.2; color: var(--accent); }
+.cert-bar { height: 6px; border-radius: 3px; background: var(--border); overflow: hidden; }
+.cert-bar i { display: block; height: 100%; border-radius: inherit; background: var(--accent); }
+.cert-count { font-size: 0.82rem; color: var(--text-muted); }
+.platzi { margin-top: var(--space-3); }
+.platzi-sub { font-size: 1.05rem; margin-top: var(--space-3); }
+.platzi-courses { display: grid; gap: 0.9rem; margin-top: var(--space-2); }
+.platzi-courses li { display: grid; grid-template-columns: 1fr auto; gap: 0.35rem 1rem; font-size: 0.92rem; }
+.platzi-courses .cert-bar { grid-column: 1 / -1; }
+.platzi-note { margin-top: var(--space-3); font-size: 0.82rem; color: var(--text-muted); }
 .cert-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3); }
 .cert { display: grid; gap: 0.35rem; align-content: start; }
 .cert h3 { font-size: 0.98rem; margin-top: 0.4rem; }

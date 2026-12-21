@@ -193,6 +193,16 @@ function renderCertificate(cert) {
   );
 }
 
+function renderCertificateSummary({ count, hours, groups }) {
+  mount('cert-total', `${certificateCount(count)} · ${hours} horas de formación`);
+  mount('cert-summary', ...groups.map((group) => el('li', {},
+    el('strong', { text: group.category }),
+    el('span', { class: 'cert-hours', text: `${group.hours} h` }),
+    el('span', { class: 'cert-bar', 'aria-hidden': 'true' }, el('i', { style: `width:${group.share}%` })),
+    el('span', { class: 'cert-count', text: certificateCount(group.count) }),
+  )));
+}
+
 async function renderEducation(data) {
   const { degree } = data;
   mount('degree',
@@ -204,10 +214,28 @@ async function renderEducation(data) {
   );
 
   const certificates = await loadCertificates();
+  renderCertificateSummary(summarizeCertificates(certificates));
   mount('cert-grid', ...sortCertificates(certificates).map(renderCertificate));
   if (data.folder) {
     document.getElementById('cert-folder')?.setAttribute('href', data.folder);
   }
+}
+
+function renderPlatzi({ year, note, stats: items, courses, link }) {
+  const max = Math.max(1, ...courses.map((course) => course.hours));
+  mount('platzi-year', String(year));
+  mount('platzi-stats', ...items.map((item) => el('li', {},
+    el('strong', { text: item.label }),
+    el('span', { class: 'cert-hours', text: item.value }),
+    el('span', { class: 'cert-count', text: item.detail }),
+  )));
+  mount('platzi-courses', ...courses.map((course) => el('li', {},
+    el('span', { text: course.title }),
+    el('span', { text: `${course.hours} h` }),
+    el('span', { class: 'cert-bar', 'aria-hidden': 'true' }, el('i', { style: `width:${Math.round((course.hours / max) * 100)}%` })),
+  )));
+  mount('platzi-note', note);
+  mount('platzi-link', el('a', { href: link.href, text: link.label, ...externalProps(true) }));
 }
 
 function renderContact(data) {
@@ -363,6 +391,7 @@ const CONTENT_SOURCES = [
   ['projects', renderProjects],
   ['experience', renderExperience],
   ['education', renderEducation],
+  ['platzi', renderPlatzi],
   ['contact', renderContact],
   ['repos', renderRepos],
 ];

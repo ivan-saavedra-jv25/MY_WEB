@@ -38,13 +38,16 @@ function certificate(cert) {
 }
 
 async function buildBlocks() {
-  const [about, areas, stack, projects, experience, education, contact, reposConfig] = await Promise.all(
-    ['about', 'areas', 'stack', 'projects', 'experience', 'education', 'contact', 'repos'].map((n) => read(`data/${n}.json`)),
+  const [about, areas, stack, projects, experience, education, platzi, contact, reposConfig] = await Promise.all(
+    ['about', 'areas', 'stack', 'projects', 'experience', 'education', 'platzi', 'contact', 'repos'].map((n) => read(`data/${n}.json`)),
   );
   const certs = await read('assets/certificados/certificados.json');
+  const certSummary = globalThis.summarizeCertificates(certs);
   const built = await readOptional('data/repos-list.json');
   const stats = globalThis.computeStats(experience.items);
   const fill = (t) => t.replace(/\{(\w+)\}/g, (m, k) => (k in stats ? stats[k] : m));
+
+  const platziMax = Math.max(1, ...platzi.courses.map((c) => c.hours));
 
   const blocks = {
     years: String(stats.years),
@@ -53,7 +56,14 @@ async function buildBlocks() {
     'areas-list': areas.items.map((i) => `<li><strong>${esc(i.title)}</strong><span>${esc(i.text)}</span></li>`).join(''),
     'stack-grid': stack.groups.map((g) => `<div><h3>${esc(g.title)}</h3>${chips(g.items)}</div>`).join(''),
     degree: `${icon(education.degree.icon)}<div><strong>${esc(education.degree.title)}</strong><span>${esc(`${education.degree.institution} · ${education.degree.year}`)}</span></div>`,
+    'cert-total': esc(`${globalThis.certificateCount(certSummary.count)} · ${certSummary.hours} horas de formación`),
+    'cert-summary': certSummary.groups.map((g) => `<li><strong>${esc(g.category)}</strong><span class="cert-hours">${esc(g.hours)} h</span><span class="cert-bar" aria-hidden="true"><i style="width:${g.share}%"></i></span><span class="cert-count">${esc(globalThis.certificateCount(g.count))}</span></li>`).join(''),
     'cert-grid': globalThis.sortCertificates(certs).map(certificate).join(''),
+    'platzi-year': esc(platzi.year),
+    'platzi-stats': platzi.stats.map((i) => `<li><strong>${esc(i.label)}</strong><span class="cert-hours">${esc(i.value)}</span><span class="cert-count">${esc(i.detail)}</span></li>`).join(''),
+    'platzi-courses': platzi.courses.map((c) => `<li><span>${esc(c.title)}</span><span>${esc(c.hours)} h</span><span class="cert-bar" aria-hidden="true"><i style="width:${Math.round((c.hours / platziMax) * 100)}%"></i></span></li>`).join(''),
+    'platzi-note': esc(platzi.note),
+    'platzi-link': `<a href="${esc(platzi.link.href)}"${ext(true)}>${esc(platzi.link.label)}</a>`,
     'projects-featured': projects.featured.map((p) => `<article class="card glass project"><span class="tag">${esc(p.tag)}</span><div class="thumb" aria-hidden="true">${icon(p.icon)}</div><h3>${esc(p.title)}</h3><p>${esc(p.description)}</p><p class="meta">${esc(p.meta)}</p>${chips(p.tech)}${p.link ? `<a class="more" href="${esc(p.link.href)}">${esc(p.link.label)} ${icon('i-arrow')}</a>` : ''}</article>`).join(''),
     'projects-secondary': projects.secondary.map((p) => `<article class="card glass project"><span class="tag">${esc(p.tag)}</span><h3>${esc(p.title)}</h3><p>${esc(p.description)}</p>${chips(p.tech)}</article>`).join(''),
     'experience-list': experience.items.map((j) => `<li><span class="node" aria-hidden="true">${icon(j.icon)}</span><div><p class="period">${esc(`${formatMonth(j.start)} – ${j.end ? formatMonth(j.end) : 'actual'}`)}</p><h3>${esc(j.role)}</h3><p class="company">${esc(j.company)}</p><ul>${j.highlights.map((h) => `<li>${esc(h)}</li>`).join('')}</ul></div></li>`).join(''),

@@ -1,0 +1,18 @@
+{
+  "year": 2026,
+  "note": "Horas de estudio registradas por Platzi en su resumen anual. La duración certificada de cada curso está en su certificado.",
+  "stats": [
+    { "label": "Tiempo de estudio", "value": "31 h", "detail": "registradas en la plataforma" },
+    { "label": "Cursos", "value": "9", "detail": "en 12 meses" },
+    { "label": "Racha más larga", "value": "6", "detail": "semanas seguidas" },
+    { "label": "Escuela más estudiada", "value": "28 h", "detail": "Desarrollo Web" }
+  ],
+  "courses": [
+    { "title": "Curso de Git y GitHub", "hours": 14 },
+    { "title": "Curso de Introducción a la Terminal y Línea de Comandos", "hours": 4 },
+    { "title": "Curso de Java Spring Boot", "hours": 4 },
+    { "title": "Curso de Angular: Componentes y Servicios", "hours": 3 },
+    { "title": "Curso de Fundamentos de Criptografía", "hours": 3 }
+  ],
+  "link": { "href": "https://platzi.com/rewind/ivan.saavedra91/historia/", "label": "Ver mi Rewind en Platzi" }
+}

@@ -23,6 +23,7 @@ Cada área tiene su propio JSON; para cambiar un listado, edita solo ese archivo
 | `projects.json` | Proyectos destacados y secundarios |
 | `experience.json` | Línea de tiempo (cada trabajo con `start` y `end` en formato `AAAA-MM`; `end: null` = actual). De aquí se **calculan** los años de experiencia y la cantidad de empresas |
 | `education.json` | Título y enlace a la carpeta de certificados en Drive (la lista de certificados está en `assets/certificados/certificados.json`) |
+| `platzi.json` | Bloque "Mi 2026 en Platzi" de Formación (copiada a mano del Rewind anual; Platzi no permite incrustarlo) |
 | `contact.json` | Lista de contacto (GitHub, LinkedIn, correo, teléfono) y enlaces del hero |
 | `repos.json` | Cuentas de GitHub, tamaño de página y exclusión de forks |
 
@@ -63,7 +64,7 @@ assets/certificados/    certificados.json y miniaturas .webp (el PDF está en Dr
 ### Agregar un certificado
 1. Sube el PDF a la carpeta de Drive y copia su ID desde el enlace.
 2. Guarda la miniatura en `assets/certificados/` en formato `.webp` (`cwebp -q 85 imagen.png -o imagen.webp`).
-3. Agrega la entrada en `assets/certificados/certificados.json` con `title`, `issuer`, `date`, `hours`, `type`, `thumbnail` (nombre del `.webp`) y `driveId`. Sin `driveId` se muestra solo la imagen, sin enlace.
+3. Agrega la entrada en `assets/certificados/certificados.json` con `title`, `issuer`, `category` (tipo, usado en el resumen "Certificados por tipo"), `date`, `hours`, `type`, `thumbnail` (nombre del `.webp`) y `driveId`. Sin `driveId` se muestra solo la imagen, sin enlace.
 
 Pruebas: `node --test tests/*.mjs`.
 
