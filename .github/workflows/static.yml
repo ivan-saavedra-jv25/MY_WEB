@@ -31,6 +31,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          # Historial completo: scripts/sitemap.mjs calcula lastmod desde los commits
+          fetch-depth: 0
       - name: Fetch GitHub repositories
         # Si falla, el sitio publica igual y el navegador consulta la API como respaldo
         continue-on-error: true
@@ -40,6 +43,10 @@ jobs:
       - name: Prerender static content
         # Escribe en index.html el contenido de data/*.json (años de experiencia incluidos) y los repositorios
         run: node scripts/prerender.mjs
+      - name: Generate sitemap
+        # Si falla, se publica el sitemap.xml del repositorio
+        continue-on-error: true
+        run: node scripts/sitemap.mjs
       - name: Setup Pages
         uses: actions/configure-pages@v6
       - name: Upload artifact

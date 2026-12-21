@@ -1,8 +1,56 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://ivan-saavedra-jv25.github.io/MY_WEB/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-21T09:12:51-03:00</lastmod>
+    <image:image>
+      <image:loc>https://ivan-saavedra-jv25.github.io/MY_WEB/assets/certificados/Platzi%20-%20Curso%20Basico%20de%20Rust%20Variables%20Ciclos%20y%20Funciones%20-%202026-12-09%20-%2015h.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ivan-saavedra-jv25.github.io/MY_WEB/assets/certificados/Platzi%20-%20Curso%20de%20Fundamentos%20de%20Criptografia%20-%202026-11-17%20-%2013h.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ivan-saavedra-jv25.github.io/MY_WEB/assets/certificados/Platzi%20-%20Ruta%20de%20Fundamentos%20de%20Ciberseguridad%20-%202026-11-17%20-%200h.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ivan-saavedra-jv25.github.io/MY_WEB/assets/certificados/Platzi%20-%20Curso%20de%20Ciberseguridad%20Preventiva%20-%202026-11-11%20-%2012h.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ivan-saavedra-jv25.github.io/MY_WEB/assets/certificados/Platzi%20-%20Curso%20de%20Fundamentos%20de%20Agentes%20con%20IA%20-%202026-11-11%20-%2010h.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ivan-saavedra-jv25.github.io/MY_WEB/assets/certificados/Platzi%20-%20Introduccion%20a%20la%20Terminal%20y%20Linea%20de%20Comandos%20-%202026-11-04%20-%2018h.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ivan-saavedra-jv25.github.io/MY_WEB/assets/certificados/Platzi%20-%20Curso%20de%20Jevai%20-%202026-10-27%20-%203h.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ivan-saavedra-jv25.github.io/MY_WEB/assets/certificados/Platzi%20-%20Curso%20de%20Java%20Spring%20-%202026-10-22%20-%2011h.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ivan-saavedra-jv25.github.io/MY_WEB/assets/certificados/Platzi%20-%20Curso%20de%20Angular%20Componentes%20y%20Servicios%20-%202026-09-29%20-%2013h.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ivan-saavedra-jv25.github.io/MY_WEB/assets/certificados/Platzi%20-%20Curso%20de%20Git%20y%20Github%20-%202026-09-28%20-%2024h.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ivan-saavedra-jv25.github.io/MY_WEB/assets/certificados/Certificado%20EDteam%20-%20Devsecops%20con%20IA%20-%20Ivan%20Saavedra.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ivan-saavedra-jv25.github.io/MY_WEB/assets/certificados/Certificado%20EDteam%20-%20CICD%20con%20CircleCI%20y%20Jenkins%20-%20Ivan%20Saavedra.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ivan-saavedra-jv25.github.io/MY_WEB/assets/certificados/Certificado%20EDteam%20-%20Fundamentos%20de%20AWS%202023%20-%20Ivan%20Saavedra.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ivan-saavedra-jv25.github.io/MY_WEB/assets/certificados/Certificado%20EDteam%20-%20React%20desde%20cero%20(2022)%20-%20Ivan%20Saavedra.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ivan-saavedra-jv25.github.io/MY_WEB/assets/certificados/Certificado%20EDteam%20-%20CICD%20con%20Gitlab%20-%20Ivan%20Saavedra.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ivan-saavedra-jv25.github.io/MY_WEB/assets/certificados/Certificado%20EDteam%20-%20Introducci%C3%B3n%20a%20DevOps%20-%20Ivan%20Saavedra.webp</image:loc>
+    </image:image>
   </url>
 </urlset>

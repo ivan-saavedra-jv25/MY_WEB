@@ -35,7 +35,7 @@ Los iconos se indican por id del sprite en `index.html` (por ejemplo `i-mail`).
 - **Sin depender de JavaScript:** `scripts/prerender.mjs` escribe en `index.html` (entre marcadores `<!--ssr:nombre-->…<!--/ssr:nombre-->`) lo que `main.js` pinta desde `data/*.json`: años y empresas, sobre mí, stack, formación, proyectos, experiencia, contacto y repositorios. Es idempotente. Ejecútalo con `node scripts/prerender.mjs` tras editar `data/*.json`; el workflow de despliegue lo corre antes de publicar (los años se recalculan en el cron diario).
 - **Head:** title, description, canonical, robots, Open Graph, Twitter Card y JSON-LD `Person` están en el `<head>` de `index.html`. El "más de 8 años" del head es texto fijo: actualízalo a mano cuando cambie.
 - **Imagen social:** `assets/images/og-image.png` (1200×630).
-- **`robots.txt` y `sitemap.xml`** en la raíz. Tras desplegar, envía el sitemap en Google Search Console.
+- **`sitemap.xml`** lo genera `scripts/sitemap.mjs` (el workflow lo corre al desplegar): página, `lastmod` según el último commit de contenido e imágenes de certificados. Envíalo en Google Search Console; Google no lee el `robots.txt` de una subcarpeta (`/MY_WEB/robots.txt`), así que no lo descubre por ahí.
 - **Enlaces sociales permanentes:** GitHub, LinkedIn y correo están en el HTML (hero, contacto y pie de página), no solo en el JS.
 - **Experiencia:** `js/experience.js` calcula años y empresas; lo usan el navegador, el prerender y las pruebas.
 
@@ -44,6 +44,7 @@ Los iconos se indican por id del sprite en `index.html` (por ejemplo `i-mail`).
 index.html              Estructura y contenido
 css/styles.css          Tokens (:root), componentes, responsive, reduced-motion
 scripts/fetch-repos.mjs  Genera data/repos-list.json en el CI
+scripts/sitemap.mjs     Genera sitemap.xml
 scripts/prerender.mjs   Escribe el contenido de data/*.json en index.html
 robots.txt, sitemap.xml SEO
 tests/                   Pruebas (node --test)
