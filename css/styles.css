@@ -54,7 +54,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 12px); }
 body {
-  margin: 0;
+  margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column;
   font-family: var(--font);
   line-height: 1.6;
   color: var(--text);
@@ -65,6 +65,7 @@ body {
   background-color: var(--bg);
   overflow-x: hidden;
 }
+main { flex: 1; }
 img, svg { max-width: 100%; }
 [hidden] { display: none !important; }
 a { color: var(--accent); text-decoration: none; }
@@ -226,6 +227,13 @@ section { padding-block: var(--space-3); }
 .fc-3 { bottom: 4%; left: 0; flex-direction: row; align-items: center; gap: 0.8rem; color: var(--accent); }
 .fc-3 .icon { width: 2rem; height: 2rem; }
 .fc-3 ul { color: var(--text); font-size: 0.8rem; line-height: 1.5; }
+
+/* ========== Encabezado de página ========== */
+.page-head { padding-block: var(--space-4) var(--space-2); }
+.page-head h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.15; margin-bottom: var(--space-1); }
+.page-head .lead { max-width: 68ch; }
+.section-title { font-size: 1.5rem; }
+#conoceme .cards-2 { margin-top: var(--space-2); }
 
 /* ========== Layout blocks ========== */
 .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }

@@ -1,6 +1,6 @@
-// Prerender estático: escribe en index.html el contenido que main.js pinta desde data/*.json,
-// para que buscadores y lectores sin JavaScript reciban el perfil completo en el HTML inicial.
-// Idempotente: reemplaza lo que haya entre <!--ssr:NOMBRE--> y <!--/ssr:NOMBRE-->.
+// Prerender estático: arma cada página de data/pages.json con templates/layout.html + templates/<página>
+// y el contenido que main.js pinta desde data/*.json, para que buscadores y lectores sin JavaScript
+// reciban todo en el HTML inicial. Los .html de la raíz son GENERADOS: edita templates/ o data/.
 // Uso: node scripts/prerender.mjs   (el workflow lo ejecuta antes de publicar)
 import { readFile, writeFile } from 'node:fs/promises';
 import '../js/certificates.js';
@@ -83,16 +83,63 @@ async function buildBlocks() {
   return blocks;
 }
 
+const { site, pages } = await read('data/pages.json');
+const person = await read('data/person.json');
+const pageUrl = (page) => (page.file === 'index.html' ? site : new URL(page.file, site).href);
+
+const nav = (current) => pages.map((page) => {
+  const active = page === current ? ' class="active" aria-current="page"' : '';
+  return `\n          <li><a href="${esc(page.file)}"${active}>${esc(page.nav)}</a></li>`;
+}).join('');
+
+// La portada describe a la persona; las demás páginas la referencian e indican su ruta.
+function jsonld(page) {
+  const url = pageUrl(page);
+  const graph = page.file === 'index.html'
+    ? [person]
+    : [
+      { '@type': 'WebPage', '@id': url, url, name: page.title, description: page.description, inLanguage: 'es', about: { '@id': person['@id'] } },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [pages[0], page].map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.nav, item: pageUrl(p) })),
+      },
+      person,
+    ];
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
+}
+
 const blocks = await buildBlocks();
-const file = new URL('index.html', root);
-let html = await readFile(file, 'utf8');
+const layout = await readFile(new URL('templates/layout.html', root), 'utf8');
 const used = new Set();
-html = html.replace(/<!--ssr:([\w-]+)-->[\s\S]*?<!--\/ssr:\1-->/g, (match, name) => {
-  if (!(name in blocks)) throw new Error(`Bloque desconocido: ${name}`);
-  used.add(name);
-  return `<!--ssr:${name}-->${blocks[name]}<!--/ssr:${name}-->`;
-});
+
+for (const page of pages) {
+  const values = {
+    title: esc(page.title),
+    description: esc(page.description),
+    ogTitle: esc(page.ogTitle ?? page.title),
+    ogDescription: esc(page.ogDescription ?? page.description),
+    ogType: page.file === 'index.html' ? 'profile' : 'website',
+    twitterTitle: esc(page.twitterTitle ?? page.title),
+    twitterDescription: esc(page.twitterDescription ?? page.description),
+    url: esc(pageUrl(page)),
+    nav: nav(page),
+    jsonld: jsonld(page),
+    content: await readFile(new URL(`templates/${page.file}`, root), 'utf8'),
+  };
+  const html = layout
+    .replace(/\{\{(\w+)\}\}/g, (match, name) => {
+      if (!(name in values)) throw new Error(`Valor desconocido en layout.html: ${name}`);
+      return values[name];
+    })
+    .replace(/<!--ssr:([\w-]+)-->[\s\S]*?<!--\/ssr:\1-->/g, (match, name) => {
+      if (!(name in blocks)) throw new Error(`Bloque desconocido: ${name}`);
+      used.add(name);
+      return `<!--ssr:${name}-->${blocks[name]}<!--/ssr:${name}-->`;
+    })
+    .replace('<!DOCTYPE html>', `<!DOCTYPE html>\n<!-- Generado por scripts/prerender.mjs: edita templates/ o data/, no este archivo -->`);
+  await writeFile(new URL(page.file, root), html);
+}
+
 const missing = Object.keys(blocks).filter((n) => !used.has(n));
-if (missing.length) throw new Error(`Faltan marcadores en index.html: ${missing.join(', ')}`);
-await writeFile(file, html);
-console.log(`Prerender listo (${used.size} bloques, ${blocks.years} años de experiencia).`);
+if (missing.length) throw new Error(`Faltan marcadores en templates/: ${missing.join(', ')}`);
+console.log(`Prerender listo (${pages.length} páginas, ${used.size} bloques, ${blocks.years} años de experiencia).`);

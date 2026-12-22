@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Generado por scripts/prerender.mjs: edita templates/ o data/, no este archivo -->
 <html lang="es" data-theme="dark">
 <head>
   <meta charset="UTF-8">
@@ -31,29 +32,10 @@
   <meta name="twitter:title" content="Iván Saavedra | Full-Stack Developer">
   <meta name="twitter:description" content="Ingeniero en Informática especializado en soluciones de software empresarial.">
   <meta name="twitter:image" content="https://ivan-saavedra-jv25.github.io/MY_WEB/assets/images/og-image.png">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "@id": "https://ivan-saavedra-jv25.github.io/MY_WEB/#person",
-    "name": "Iván Saavedra",
-    "url": "https://ivan-saavedra-jv25.github.io/MY_WEB/",
-    "image": "https://ivan-saavedra-jv25.github.io/MY_WEB/assets/images/og-image.png",
-    "jobTitle": "Full-Stack Developer",
-    "description": "Ingeniero en Informática con más de 8 años de experiencia en desarrollo de software, arquitecturas backend, integración de APIs y sistemas empresariales.",
-    "alumniOf": {
-      "@type": "CollegeOrUniversity",
-      "name": "Duoc UC"
-    },
-    "knowsAbout": [
-      "Software Engineering", "Full-Stack Development", "Backend Development", "Software Architecture",
-      "PHP", "Laravel", "Python", "Java", "Spring Boot", "Angular", "React", "PostgreSQL", "MySQL", "DevOps", "API Integration"
-    ],
-    "sameAs": [
-      "https://www.linkedin.com/in/ivansaavedra-dev",
-      "https://github.com/ivan-saavedra-jv25"
-    ]
-  }
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://ivan-saavedra-jv25.github.io/MY_WEB/#person","name":"Iván Saavedra","url":"https://ivan-saavedra-jv25.github.io/MY_WEB/","image":"https://ivan-saavedra-jv25.github.io/MY_WEB/assets/images/og-image.png","jobTitle":"Full-Stack Developer","description":"Ingeniero en Informática con más de 8 años de experiencia en desarrollo de software, arquitecturas backend, integración de APIs y sistemas empresariales.","alumniOf":{"@type":"CollegeOrUniversity","name":"Duoc UC"},"knowsAbout":["Software Engineering","Full-Stack Development","Backend Development","Software Architecture","PHP","Laravel","Python","Java","Spring Boot","Angular","React","PostgreSQL","MySQL","DevOps","API Integration"],"sameAs":["https://www.linkedin.com/in/ivansaavedra-dev","https://github.com/ivan-saavedra-jv25"]}]}</script>
+  <script>
+    // Aplica el tema guardado antes de pintar, para que no parpadee al cambiar de página
+    try { if (localStorage.getItem('portfolio-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}
   </script>
   <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
   <link rel="stylesheet" href="css/styles.css">
@@ -93,21 +75,19 @@
 
   <header class="site-header" id="inicio-header">
     <div class="container header-inner">
-      <a class="brand" href="#inicio" aria-label="Iván Saavedra, ir al inicio">
+      <a class="brand" href="index.html" aria-label="Iván Saavedra, ir al inicio">
         <img src="assets/images/logo.svg" alt="" width="36" height="36">
         <span>Iván Saavedra</span>
       </a>
 
       <nav class="main-nav" id="main-nav" aria-label="Principal">
         <ul>
-          <li><a href="#inicio">Inicio</a></li>
-          <li><a href="#sobre-mi">Sobre mí</a></li>
-          <li><a href="#stack">Stack</a></li>
-          <li><a href="#formacion">Formación</a></li>
-          <li><a href="#proyectos">Proyectos</a></li>
-          <li><a href="#experiencia">Experiencia</a></li>
-          <li><a href="#repositorios">Repositorios</a></li>
-          <li><a href="#contacto">Contacto</a></li>
+          <li><a href="index.html" class="active" aria-current="page">Inicio</a></li>
+          <li><a href="sobre-mi.html">Sobre mí</a></li>
+          <li><a href="experiencia.html">Experiencia</a></li>
+          <li><a href="proyectos.html">Proyectos</a></li>
+          <li><a href="formacion.html">Formación</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
         </ul>
       </nav>
 
@@ -138,8 +118,8 @@
           y consultoría tecnológica. Diseño y evoluciono soluciones web y servicios backend para entornos productivos de alta exigencia.
         </p>
         <div class="btn-row">
-          <a class="btn btn-primary" href="#proyectos">Ver proyectos <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <a class="btn btn-outline" href="#contacto">Contactar <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></a>
+          <a class="btn btn-primary" href="proyectos.html">Ver proyectos <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-outline" href="contacto.html">Contactar <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></a>
         </div>
         <ul class="social-row" id="social-list" aria-label="Enlaces de contacto"><!--ssr:social-list--><li><a class="icon-btn" href="https://github.com/ivan-saavedra-jv25" aria-label="GitHub (se abre en una pestaña nueva)" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a></li><li><a class="icon-btn" href="https://www.linkedin.com/in/ivansaavedra-dev" aria-label="LinkedIn (se abre en una pestaña nueva)" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></a></li><li><a class="icon-btn" href="mailto:ivanandres.hj@gmail.com" aria-label="Enviar correo"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></a></li><li><a class="icon-btn" href="tel:+56938728797" aria-label="Llamar por teléfono"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></a></li><!--/ssr:social-list--></ul>
       </div>
@@ -164,111 +144,37 @@
       </div>
     </section>
 
-    <!-- SOBRE MI + RESUMEN -->
-    <section class="container grid-2" id="sobre-mi" aria-labelledby="t-sobre">
-      <article class="card glass reveal">
-        <h2 class="card-title" id="t-sobre"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg></span> Sobre mí</h2>
-        <p>
-          Especializado en la construcción y evolución de soluciones web y servicios backend. Actualmente me desempeño como
-          desarrollador y consultor externo en el sector bancario, participando en levantamiento de requerimientos,
-          definición funcional, desarrollo y validación de soluciones junto a stakeholders.
-        </p>
-        <p>
-          Me caracterizo por un enfoque orientado a la calidad, la eficiencia y la mejora continua. Participo en la coordinación
-          técnica, la definición de buenas prácticas y el control de calidad con herramientas como SonarQube, e incorporo
-          estratégicamente herramientas basadas en LLMs para optimizar el ciclo de desarrollo.
-        </p>
-        <dl class="facts" id="facts-list"><!--ssr:facts-list--><div><dt><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Ubicación</dt><dd>Santiago, Chile</dd></div><div><dt><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> Correo</dt><dd><a href="mailto:ivanandres.hj@gmail.com">ivanandres.hj@gmail.com</a></dd></div><div><dt><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg> Idiomas</dt><dd>Inglés: lectura técnica avanzada, conversación intermedia</dd></div><div><dt><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg> Experiencia</dt><dd>Más de 8 años</dd></div><!--/ssr:facts-list--></dl>
-      </article>
-
-      <article class="card glass reveal">
-        <h2 class="card-title"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span> Áreas de trabajo</h2>
-        <ul class="feature-list" id="areas-list"><!--ssr:areas-list--><li><strong>Aplicaciones web y backend</strong><span>Diseño e implementación con Laravel, PHP, Java/Spring Boot, Python, NestJS y React.</span></li><li><strong>Plataformas empresariales</strong><span>ERP, LMS y herramientas internas de gestión.</span></li><li><strong>Automatización e integración</strong><span>Procesos con Python y cron jobs; integración de servicios con NestJS y FastAPI.</span></li><li><strong>Calidad y buenas prácticas</strong><span>Análisis estático con SonarQube, estándares de desarrollo y mantenibilidad.</span></li><li><strong>Coordinación y metodologías ágiles</strong><span>Scrum y Kanban; coordinación con stakeholders y equipos técnicos.</span></li><!--/ssr:areas-list--></ul>
-      </article>
-    </section>
-
-    <!-- STACK -->
-    <section class="container" id="stack" aria-labelledby="t-stack">
-      <article class="card glass reveal">
-        <h2 class="card-title" id="t-stack"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg></span> Stack tecnológico</h2>
-        <div class="stack-grid" id="stack-grid"><!--ssr:stack-grid--><div><h3>Lenguajes</h3><ul class="chips"><li>PHP</li><li>Python</li><li>Java</li><li>JavaScript</li><li>TypeScript</li></ul></div><div><h3>Arquitectura y backend</h3><ul class="chips"><li>Laravel</li><li>Lumen</li><li>NestJS</li><li>FastAPI</li><li>Flask</li><li>Spring Boot</li></ul></div><div><h3>Frontend</h3><ul class="chips"><li>React</li><li>Angular</li><li>Bootstrap</li><li>Blade</li><li>jQuery</li></ul></div><div><h3>Bases de datos</h3><ul class="chips"><li>MySQL</li><li>PostgreSQL</li><li>SQLite</li></ul></div><div><h3>DevOps y automatización</h3><ul class="chips"><li>Docker</li><li>GitHub Actions</li><li>Jenkins</li><li>Argo</li><li>Cron Jobs</li><li>Scripts en Python</li><li>Git</li></ul></div><div><h3>Metodologías y gestión</h3><ul class="chips"><li>Scrum</li><li>Kanban</li><li>Jira</li><li>GitHub</li></ul></div><!--/ssr:stack-grid--></div>
-      </article>
-    </section>
-
-    <!-- FORMACION -->
-    <section class="container" id="formacion" aria-labelledby="t-form">
-      <article class="card glass reveal">
-        <h2 class="card-title" id="t-form"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-cap"/></svg></span> Estudios, certificaciones y cursos</h2>
-        <div class="degree" id="degree"><!--ssr:degree--><svg class="icon" aria-hidden="true"><use href="#i-cap"/></svg><div><strong>Ingeniería en Informática</strong><span>Duoc UC · 2019</span></div><!--/ssr:degree--></div>
-        <div class="cert-overview">
-          <h3>Certificados por tipo</h3>
-          <p id="cert-total"><!--ssr:cert-total-->16 certificados · 154 horas de formación<!--/ssr:cert-total--></p>
-          <ul class="cert-summary" id="cert-summary"><!--ssr:cert-summary--><li><strong>Desarrollo</strong><span class="cert-hours">50 h</span><span class="cert-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="cert-count">4 certificados</span></li><li><strong>Git y terminal</strong><span class="cert-hours">42 h</span><span class="cert-bar" aria-hidden="true"><i style="width:84%"></i></span><span class="cert-count">2 certificados</span></li><li><strong>Ciberseguridad</strong><span class="cert-hours">25 h</span><span class="cert-bar" aria-hidden="true"><i style="width:50%"></i></span><span class="cert-count">3 certificados</span></li><li><strong>DevOps y cloud</strong><span class="cert-hours">24 h</span><span class="cert-bar" aria-hidden="true"><i style="width:48%"></i></span><span class="cert-count">5 certificados</span></li><li><strong>Inteligencia artificial</strong><span class="cert-hours">13 h</span><span class="cert-bar" aria-hidden="true"><i style="width:26%"></i></span><span class="cert-count">2 certificados</span></li><!--/ssr:cert-summary--></ul>
-        </div>
-        <ul class="cert-grid" id="cert-grid"><!--ssr:cert-grid--><li class="cert"><a class="cert-thumb" href="https://drive.google.com/file/d/17XDyoFWypJK9-ZOmEGH2jv0tIaLBNC8P/view" target="_blank" rel="noopener" data-viewer="17XDyoFWypJK9-ZOmEGH2jv0tIaLBNC8P" data-title="Curso Básico de Rust: Variables, Ciclos y Funciones · Platzi" aria-label="Ver certificado Curso Básico de Rust: Variables, Ciclos y Funciones (PDF)"><img src="assets/certificados/Platzi%20-%20Curso%20Basico%20de%20Rust%20Variables%20Ciclos%20y%20Funciones%20-%202026-12-09%20-%2015h.webp" alt="Certificado Platzi: Curso Básico de Rust: Variables, Ciclos y Funciones, 9 dic 2026" loading="lazy" width="1000" height="773"></a><h3>Curso Básico de Rust: Variables, Ciclos y Funciones</h3><p>Platzi · 9 dic 2026 · 15 h</p></li><li class="cert"><a class="cert-thumb" href="https://drive.google.com/file/d/1evxEYKd0pwGN_Oy3OyZppwNAH8C7_EK5/view" target="_blank" rel="noopener" data-viewer="1evxEYKd0pwGN_Oy3OyZppwNAH8C7_EK5" data-title="Curso de Fundamentos de Criptografia · Platzi" aria-label="Ver certificado Curso de Fundamentos de Criptografia (PDF)"><img src="assets/certificados/Platzi%20-%20Curso%20de%20Fundamentos%20de%20Criptografia%20-%202026-11-17%20-%2013h.webp" alt="Certificado Platzi: Curso de Fundamentos de Criptografia, 17 nov 2026" loading="lazy" width="1000" height="758"></a><h3>Curso de Fundamentos de Criptografia</h3><p>Platzi · 17 nov 2026 · 13 h</p></li><li class="cert"><a class="cert-thumb" href="https://drive.google.com/file/d/1HfbuzfxnoPA3nlzz0VeuIQ5qYIn8JR-e/view" target="_blank" rel="noopener" data-viewer="1HfbuzfxnoPA3nlzz0VeuIQ5qYIn8JR-e" data-title="Ruta de Fundamentos de Ciberseguridad · Platzi" aria-label="Ver certificado Ruta de Fundamentos de Ciberseguridad (PDF)"><img src="assets/certificados/Platzi%20-%20Ruta%20de%20Fundamentos%20de%20Ciberseguridad%20-%202026-11-17%20-%200h.webp" alt="Certificado Platzi: Ruta de Fundamentos de Ciberseguridad, 17 nov 2026" loading="lazy" width="1000" height="758"></a><h3>Ruta de Fundamentos de Ciberseguridad</h3><p>Platzi · 17 nov 2026</p></li><li class="cert"><a class="cert-thumb" href="https://drive.google.com/file/d/1jAYUuKSjKliudZYtcHk2nn-LSxpMtBGU/view" target="_blank" rel="noopener" data-viewer="1jAYUuKSjKliudZYtcHk2nn-LSxpMtBGU" data-title="Curso de Ciberseguridad Preventiva · Platzi" aria-label="Ver certificado Curso de Ciberseguridad Preventiva (PDF)"><img src="assets/certificados/Platzi%20-%20Curso%20de%20Ciberseguridad%20Preventiva%20-%202026-11-11%20-%2012h.webp" alt="Certificado Platzi: Curso de Ciberseguridad Preventiva, 11 nov 2026" loading="lazy" width="1000" height="758"></a><h3>Curso de Ciberseguridad Preventiva</h3><p>Platzi · 11 nov 2026 · 12 h</p></li><li class="cert"><a class="cert-thumb" href="https://drive.google.com/file/d/1rrIPezP3ZV95X1_Zs2bA8Tm6lMSp9GGx/view" target="_blank" rel="noopener" data-viewer="1rrIPezP3ZV95X1_Zs2bA8Tm6lMSp9GGx" data-title="Curso de Fundamentos de Agentes con IA · Platzi" aria-label="Ver certificado Curso de Fundamentos de Agentes con IA (PDF)"><img src="assets/certificados/Platzi%20-%20Curso%20de%20Fundamentos%20de%20Agentes%20con%20IA%20-%202026-11-11%20-%2010h.webp" alt="Certificado Platzi: Curso de Fundamentos de Agentes con IA, 11 nov 2026" loading="lazy" width="1000" height="758"></a><h3>Curso de Fundamentos de Agentes con IA</h3><p>Platzi · 11 nov 2026 · 10 h</p></li><li class="cert"><a class="cert-thumb" href="https://drive.google.com/file/d/1mxbyf3oZnNmOIEMLff1rIzFKg3_2je33/view" target="_blank" rel="noopener" data-viewer="1mxbyf3oZnNmOIEMLff1rIzFKg3_2je33" data-title="Introduccion a la Terminal y Linea de Comandos · Platzi" aria-label="Ver certificado Introduccion a la Terminal y Linea de Comandos (PDF)"><img src="assets/certificados/Platzi%20-%20Introduccion%20a%20la%20Terminal%20y%20Linea%20de%20Comandos%20-%202026-11-04%20-%2018h.webp" alt="Certificado Platzi: Introduccion a la Terminal y Linea de Comandos, 4 nov 2026" loading="lazy" width="1000" height="758"></a><h3>Introduccion a la Terminal y Linea de Comandos</h3><p>Platzi · 4 nov 2026 · 18 h</p></li><li class="cert"><a class="cert-thumb" href="https://drive.google.com/file/d/1xPyWe8uyAy568XvGU4fDwyGo4_8lamVv/view" target="_blank" rel="noopener" data-viewer="1xPyWe8uyAy568XvGU4fDwyGo4_8lamVv" data-title="Curso de Jevai · Platzi" aria-label="Ver certificado Curso de Jevai (PDF)"><img src="assets/certificados/Platzi%20-%20Curso%20de%20Jevai%20-%202026-10-27%20-%203h.webp" alt="Certificado Platzi: Curso de Jevai, 27 oct 2026" loading="lazy" width="1000" height="758"></a><h3>Curso de Jevai</h3><p>Platzi · 27 oct 2026 · 3 h</p></li><li class="cert"><a class="cert-thumb" href="https://drive.google.com/file/d/1Tw0umbSw_yHGArI-hHrnukkwzObaZxW5/view" target="_blank" rel="noopener" data-viewer="1Tw0umbSw_yHGArI-hHrnukkwzObaZxW5" data-title="Curso de Java Spring · Platzi" aria-label="Ver certificado Curso de Java Spring (PDF)"><img src="assets/certificados/Platzi%20-%20Curso%20de%20Java%20Spring%20-%202026-10-22%20-%2011h.webp" alt="Certificado Platzi: Curso de Java Spring, 22 oct 2026" loading="lazy" width="1000" height="758"></a><h3>Curso de Java Spring</h3><p>Platzi · 22 oct 2026 · 11 h</p></li><li class="cert"><a class="cert-thumb" href="https://drive.google.com/file/d/1i9GBt8soEhKTe5_4sUYKRiPCpYcgkhis/view" target="_blank" rel="noopener" data-viewer="1i9GBt8soEhKTe5_4sUYKRiPCpYcgkhis" data-title="Curso de Angular Componentes y Servicios · Platzi" aria-label="Ver certificado Curso de Angular Componentes y Servicios (PDF)"><img src="assets/certificados/Platzi%20-%20Curso%20de%20Angular%20Componentes%20y%20Servicios%20-%202026-09-29%20-%2013h.webp" alt="Certificado Platzi: Curso de Angular Componentes y Servicios, 29 sept 2026" loading="lazy" width="1000" height="758"></a><h3>Curso de Angular Componentes y Servicios</h3><p>Platzi · 29 sept 2026 · 13 h</p></li><li class="cert"><a class="cert-thumb" href="https://drive.google.com/file/d/1JH5s5X5eqU1lAR6Zj5BFb1W1TWlA-BCi/view" target="_blank" rel="noopener" data-viewer="1JH5s5X5eqU1lAR6Zj5BFb1W1TWlA-BCi" data-title="Curso de Git y Github · Platzi" aria-label="Ver certificado Curso de Git y Github (PDF)"><img src="assets/certificados/Platzi%20-%20Curso%20de%20Git%20y%20Github%20-%202026-09-28%20-%2024h.webp" alt="Certificado Platzi: Curso de Git y Github, 28 sept 2026" loading="lazy" width="1000" height="758"></a><h3>Curso de Git y Github</h3><p>Platzi · 28 sept 2026 · 24 h</p></li><li class="cert"><a class="cert-thumb" href="https://drive.google.com/file/d/1gG-MTHzgxYJWEcgVl3YWEgJnbSvl9zZh/view" target="_blank" rel="noopener" data-viewer="1gG-MTHzgxYJWEcgVl3YWEgJnbSvl9zZh" data-title="Devsecops con IA · EDteam" aria-label="Ver certificado Devsecops con IA (PNG)"><img src="assets/certificados/Certificado%20EDteam%20-%20Devsecops%20con%20IA%20-%20Ivan%20Saavedra.webp" alt="Certificado EDteam: Devsecops con IA, 16 abr 2026" loading="lazy" width="1000" height="758"></a><h3>Devsecops con IA</h3><p>EDteam · 16 abr 2026 · 4 h</p></li><li class="cert"><a class="cert-thumb" href="https://drive.google.com/file/d/1kWhxLgCGbzaDnz5KryP8fotMflySzcXB/view" target="_blank" rel="noopener" data-viewer="1kWhxLgCGbzaDnz5KryP8fotMflySzcXB" data-title="CI/CD con CircleCI y Jenkins · EDteam" aria-label="Ver certificado CI/CD con CircleCI y Jenkins (PNG)"><img src="assets/certificados/Certificado%20EDteam%20-%20CICD%20con%20CircleCI%20y%20Jenkins%20-%20Ivan%20Saavedra.webp" alt="Certificado EDteam: CI/CD con CircleCI y Jenkins, 13 abr 2026" loading="lazy" width="1000" height="758"></a><h3>CI/CD con CircleCI y Jenkins</h3><p>EDteam · 13 abr 2026 · 7 h</p></li><li class="cert"><a class="cert-thumb" href="https://drive.google.com/file/d/1gBG_gGMvlsjqrQwkHdY51NK3Dfdm_niG/view" target="_blank" rel="noopener" data-viewer="1gBG_gGMvlsjqrQwkHdY51NK3Dfdm_niG" data-title="Fundamentos de AWS 2023 · EDteam" aria-label="Ver certificado Fundamentos de AWS 2023 (PNG)"><img src="assets/certificados/Certificado%20EDteam%20-%20Fundamentos%20de%20AWS%202023%20-%20Ivan%20Saavedra.webp" alt="Certificado EDteam: Fundamentos de AWS 2023, 30 mar 2026" loading="lazy" width="1000" height="758"></a><h3>Fundamentos de AWS 2023</h3><p>EDteam · 30 mar 2026 · 7 h</p></li><li class="cert"><a class="cert-thumb" href="https://drive.google.com/file/d/1mtVIls7axS6UK8QCB6qfLsY1J1ylMdkc/view" target="_blank" rel="noopener" data-viewer="1mtVIls7axS6UK8QCB6qfLsY1J1ylMdkc" data-title="React desde cero · EDteam" aria-label="Ver certificado React desde cero (PNG)"><img src="assets/certificados/Certificado%20EDteam%20-%20React%20desde%20cero%20(2022)%20-%20Ivan%20Saavedra.webp" alt="Certificado EDteam: React desde cero, 4 sept 2025" loading="lazy" width="1000" height="758"></a><h3>React desde cero</h3><p>EDteam · 4 sept 2025 · 11 h</p></li><li class="cert"><a class="cert-thumb" href="https://drive.google.com/file/d/1FXmC_WEHBhEcs8hhOyveekurGfTSGP87/view" target="_blank" rel="noopener" data-viewer="1FXmC_WEHBhEcs8hhOyveekurGfTSGP87" data-title="CI/CD con Gitlab · EDteam" aria-label="Ver certificado CI/CD con Gitlab (PNG)"><img src="assets/certificados/Certificado%20EDteam%20-%20CICD%20con%20Gitlab%20-%20Ivan%20Saavedra.webp" alt="Certificado EDteam: CI/CD con Gitlab, 20 ago 2025" loading="lazy" width="1000" height="758"></a><h3>CI/CD con Gitlab</h3><p>EDteam · 20 ago 2025 · 3 h</p></li><li class="cert"><a class="cert-thumb" href="https://drive.google.com/file/d/1HS5ElLRqx-BceRzp0wnnkVOW6AWLpv2v/view" target="_blank" rel="noopener" data-viewer="1HS5ElLRqx-BceRzp0wnnkVOW6AWLpv2v" data-title="Introducción a DevOps · EDteam" aria-label="Ver certificado Introducción a DevOps (PNG)"><img src="assets/certificados/Certificado%20EDteam%20-%20Introducci%C3%B3n%20a%20DevOps%20-%20Ivan%20Saavedra.webp" alt="Certificado EDteam: Introducción a DevOps, 19 ago 2025" loading="lazy" width="1000" height="758"></a><h3>Introducción a DevOps</h3><p>EDteam · 19 ago 2025 · 3 h</p></li><!--/ssr:cert-grid--></ul>
-        <p class="cert-more"><a id="cert-folder" href="https://drive.google.com/drive/folders/1xl1wR2X7iZ-RAEOx58qXudzahF-jucRG" target="_blank" rel="noopener noreferrer">Ver carpeta de certificados en Google Drive</a></p>
-      </article>
-
-      <!-- PLATZI -->
-      <article class="card glass reveal platzi" id="platzi" aria-labelledby="t-platzi">
-        <h2 class="card-title" id="t-platzi"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span> <span>Mi <span id="platzi-year"><!--ssr:platzi-year-->2026<!--/ssr:platzi-year--></span> en Platzi</span></h2>
-        <ul class="cert-summary" id="platzi-stats"><!--ssr:platzi-stats--><li><strong>Tiempo de estudio</strong><span class="cert-hours">31 h</span><span class="cert-count">registradas en la plataforma</span></li><li><strong>Cursos</strong><span class="cert-hours">9</span><span class="cert-count">en 12 meses</span></li><li><strong>Racha más larga</strong><span class="cert-hours">6</span><span class="cert-count">semanas seguidas</span></li><li><strong>Escuela más estudiada</strong><span class="cert-hours">28 h</span><span class="cert-count">Desarrollo Web</span></li><!--/ssr:platzi-stats--></ul>
-        <h3 class="platzi-sub">Cursos con más horas de estudio</h3>
-        <ul class="platzi-courses" id="platzi-courses"><!--ssr:platzi-courses--><li><span>Curso de Git y GitHub</span><span>14 h</span><span class="cert-bar" aria-hidden="true"><i style="width:100%"></i></span></li><li><span>Curso de Introducción a la Terminal y Línea de Comandos</span><span>4 h</span><span class="cert-bar" aria-hidden="true"><i style="width:29%"></i></span></li><li><span>Curso de Java Spring Boot</span><span>4 h</span><span class="cert-bar" aria-hidden="true"><i style="width:29%"></i></span></li><li><span>Curso de Angular: Componentes y Servicios</span><span>3 h</span><span class="cert-bar" aria-hidden="true"><i style="width:21%"></i></span></li><li><span>Curso de Fundamentos de Criptografía</span><span>3 h</span><span class="cert-bar" aria-hidden="true"><i style="width:21%"></i></span></li><!--/ssr:platzi-courses--></ul>
-        <p class="platzi-note" id="platzi-note"><!--ssr:platzi-note-->Horas de estudio registradas por Platzi en su resumen anual. La duración certificada de cada curso está en su certificado.<!--/ssr:platzi-note--></p>
-        <p class="cert-more" id="platzi-link"><!--ssr:platzi-link--><a href="https://platzi.com/rewind/ivan.saavedra91/historia/" target="_blank" rel="noopener noreferrer">Ver mi Rewind en Platzi</a><!--/ssr:platzi-link--></p>
-      </article>
-    </section>
-
-    <!-- PROYECTOS -->
-    <section class="container" id="proyectos" aria-labelledby="t-proy">
-      <div class="section-head reveal">
-        <h2 class="card-title" id="t-proy"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span> Soluciones y trabajo destacado</h2>
+    <!-- ACCESOS A LAS DEMÁS PÁGINAS -->
+    <section class="container" id="conoceme" aria-labelledby="t-conoceme">
+      <h2 class="section-title reveal" id="t-conoceme">Conóceme</h2>
+      <div class="cards-2 reveal">
+        <article class="card glass project">
+          <h3 class="card-title"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg></span> Sobre mí</h3>
+          <p>Mi perfil profesional, las áreas en las que trabajo y las tecnologías que uso.</p>
+          <a class="more" href="sobre-mi.html">Conocer mi perfil <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+        <article class="card glass project">
+          <h3 class="card-title"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span> Experiencia</h3>
+          <p>Más de <span data-stat="years"><!--ssr:years-->8<!--/ssr:years--></span> años de trabajo en <span data-stat="companies"><!--ssr:companies-->4<!--/ssr:companies--></span> empresas, desde sistemas ERP hasta proyectos para el sector bancario.</p>
+          <a class="more" href="experiencia.html">Ver mi trayectoria <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+        <article class="card glass project">
+          <h3 class="card-title"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span> Proyectos</h3>
+          <p>Un LMS para la banca, un ERP, automatizaciones y mis repositorios en GitHub.</p>
+          <a class="more" href="proyectos.html">Ver proyectos <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+        <article class="card glass project">
+          <h3 class="card-title"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-cap"/></svg></span> Formación</h3>
+          <p><span id="cert-total"><!--ssr:cert-total-->16 certificados · 154 horas de formación<!--/ssr:cert-total--></span>, además de mi título en Ingeniería en Informática.</p>
+          <a class="more" href="formacion.html">Ver estudios y certificados <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
       </div>
-      <div class="cards-3" id="projects-featured"><!--ssr:projects-featured--><article class="card glass project"><span class="tag">Plataforma web · Banca</span><div class="thumb" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></div><h3>Learning Management System (LMS)</h3><p>Diseño y desarrollo de un LMS para un importante banco de Chile, orientado a la gestión y seguimiento de procesos de capacitación y formación de usuarios.</p><p class="meta">Profesionales Trebol IT Ltda · 2025 – actual</p><ul class="chips"><li>Calidad con SonarQube</li><li>Backend</li></ul><a class="more" href="#experiencia">Ver experiencia <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article><article class="card glass project"><span class="tag">Sistema empresarial</span><div class="thumb" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-gear"/></svg></div><h3>ERP en Laravel y MySQL</h3><p>Liderazgo del diseño e implementación de la arquitectura de un ERP, con buenas prácticas, estándares de calidad y lineamientos de escalabilidad y mantenibilidad.</p><p class="meta">Appnet Technology · 2018 – 2023</p><ul class="chips"><li>Laravel</li><li>MySQL</li><li>PHP</li><li>JavaScript</li></ul><a class="more" href="#experiencia">Ver experiencia <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article><article class="card glass project"><span class="tag">Herramientas internas</span><div class="thumb" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg></div><h3>Plataforma de encuestas y validación de cupones</h3><p>Plataforma de encuestas con reporting y scoring, y un sistema de validación de cupones en tiempo real mediante APIs REST.</p><p class="meta">Onecode Technology SpA · 2023 – 2025</p><ul class="chips"><li>Laravel</li><li>Python</li><li>API REST</li></ul><a class="more" href="#experiencia">Ver experiencia <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article><!--/ssr:projects-featured--></div>
-      <div class="cards-2" id="projects-secondary"><!--ssr:projects-secondary--><article class="card glass project"><span class="tag">Automatización</span><h3>Automatización de procesos críticos</h3><p>Automatización con Python y cron jobs, reduciendo la intervención manual y minimizando errores operativos.</p><ul class="chips"><li>Python</li><li>Cron Jobs</li></ul></article><article class="card glass project"><span class="tag">Arquitectura</span><h3>Integración de servicios externos</h3><p>Integración y orquestación de servicios externos con NestJS y FastAPI, fortaleciendo la arquitectura y la extensibilidad del sistema.</p><ul class="chips"><li>NestJS</li><li>FastAPI</li></ul></article><!--/ssr:projects-secondary--></div>
-
-    </section>
-
-    <!-- EXPERIENCIA -->
-    <section class="container" id="experiencia" aria-labelledby="t-exp">
-      <article class="card glass reveal">
-        <h2 class="card-title" id="t-exp"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span> Experiencia laboral</h2>
-        <ol class="timeline" id="experience-list"><!--ssr:experience-list--><li><span class="node" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span><div><p class="period">sep. 2025 – actual</p><h3>Full-Stack Developer | Consultor de Software</h3><p class="company">Profesionales Trebol IT Ltda</p><ul><li>Desarrollador y consultor externo en el sector bancario: levantamiento de requerimientos, definición funcional y validación de entregables con stakeholders.</li><li>Participación en el diseño y desarrollo de un LMS para un importante banco de Chile.</li><li>Coordinación técnica del equipo, asegurando calidad de código y estándares con SonarQube y buenas prácticas de backend.</li><li>Uso estratégico de LLMs en el flujo de desarrollo para optimizar tiempos de implementación.</li></ul></div></li><li><span class="node" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg></span><div><p class="period">jun. 2023 – jul. 2025</p><h3>Full-Stack Developer</h3><p class="company">Onecode Technology SpA</p><ul><li>Diseño y optimización de aplicaciones web internas con Laravel, React y Bootstrap.</li><li>Automatización de procesos críticos con Python y cron jobs.</li><li>Soluciones escalables en Laravel y Python, con buenas prácticas y estándares de mantenibilidad.</li><li>Plataforma de encuestas con reporting y scoring, y validación de cupones en tiempo real mediante APIs REST.</li><li>Integración y orquestación de servicios externos con NestJS y FastAPI.</li></ul></div></li><li><span class="node" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-gear"/></svg></span><div><p class="period">sep. 2018 – jun. 2023</p><h3>Full-Stack Developer</h3><p class="company">Appnet Technology</p><ul><li>Liderazgo del diseño e implementación de la arquitectura de un ERP en Laravel y MySQL.</li><li>Desarrollo y supervisión de soluciones en PHP y JavaScript para requerimientos complejos.</li><li>Gestión de equipos técnicos y coordinación con stakeholders con Scrum/Kanban.</li></ul></div></li><li><span class="node" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-tag"/></svg></span><div><p class="period">mar. 2018 – ago. 2018</p><h3>Full Stack Developer y Soporte de Aplicaciones</h3><p class="company">Softnet</p><ul><li>Soporte y mantenimiento de ERP, resolución de incidencias en producción y mejoras en PHP y JavaScript.</li></ul></div></li><!--/ssr:experience-list--></ol>
-      </article>
-    </section>
-
-    <!-- REPOSITORIOS -->
-    <section class="container" id="repositorios" aria-labelledby="t-repos">
-      <div class="repos reveal" id="repos">
-        <div class="section-head repos-head">
-          <h2 class="card-title" id="t-repos"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></span> Repositorios en GitHub</h2>
-          <p class="repos-sub" id="repos-sub">Lista obtenida desde <!--ssr:repos-links--><a href="https://github.com/ivan-saavedra-jv25" target="_blank" rel="noopener noreferrer">ivan-saavedra-jv25</a>, <a href="https://github.com/ivan-jv25" target="_blank" rel="noopener noreferrer">ivan-jv25</a><!--/ssr:repos-links-->.</p>
-        </div>
-        <div class="repo-filters" id="repo-filters" role="group" aria-label="Filtrar repositorios por lenguaje" hidden></div>
-        <p class="repos-status" id="repos-status" role="status"><!--ssr:repos-status-->Consulta los repositorios directamente en los perfiles de GitHub enlazados arriba.<!--/ssr:repos-status--></p>
-        <ul class="repo-grid" id="repo-grid" aria-labelledby="t-repos"><!--ssr:repos-grid--><!--/ssr:repos-grid--></ul>
-        <button class="btn btn-outline btn-sm" id="repos-more" type="button" hidden>Ver más</button>
-        
-      </div>
-    </section>
-
-    <!-- CONTACTO -->
-    <section class="container" id="contacto" aria-labelledby="t-contacto">
-      <article class="card glass contact reveal">
-        <div>
-          <h2 class="card-title" id="t-contacto"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span> Trabajemos juntos</h2>
-          <p>¿Tienes un proyecto o necesitas apoyo en desarrollo de software? Escríbeme y conversemos.</p>
-          <a class="btn btn-primary" href="mailto:ivanandres.hj@gmail.com?subject=Contacto%20desde%20portafolio">Enviar correo <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </div>
-        <ul class="contact-list" id="contact-list"><!--ssr:contact-list--><li><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><div><span>Correo</span><a href="mailto:ivanandres.hj@gmail.com">ivanandres.hj@gmail.com</a></div></li><li><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><div><span>Teléfono</span><a href="tel:+56938728797">+56 9 3872 8797</a></div></li><li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><div><span>Ubicación</span>Santiago, Chile</div></li><li><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><div><span>GitHub</span><a href="https://github.com/ivan-saavedra-jv25" target="_blank" rel="noopener noreferrer">ivan-saavedra-jv25</a></div></li><li><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg><div><span>LinkedIn</span><a href="https://www.linkedin.com/in/ivansaavedra-dev" target="_blank" rel="noopener noreferrer">ivansaavedra-dev</a></div></li><!--/ssr:contact-list--></ul>
-      </article>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <a class="brand" href="#inicio"><img src="assets/images/logo.svg" alt="" width="32" height="32"><span>Iván Saavedra</span></a>
+      <a class="brand" href="index.html"><img src="assets/images/logo.svg" alt="" width="32" height="32"><span>Iván Saavedra</span></a>
       <ul class="footer-links" aria-label="Enlaces del perfil">
         <li><a href="https://github.com/ivan-saavedra-jv25" target="_blank" rel="me noopener noreferrer">GitHub<span class="sr-only"> (se abre en una pestaña nueva)</span></a></li>
         <li><a href="https://www.linkedin.com/in/ivansaavedra-dev" target="_blank" rel="me noopener noreferrer">LinkedIn<span class="sr-only"> (se abre en una pestaña nueva)</span></a></li>
@@ -278,17 +184,5 @@
       <button class="icon-btn" id="back-to-top" type="button" aria-label="Volver al inicio de la página"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button>
     </div>
   </footer>
-
-  <dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
-    <div class="viewer-bar">
-      <h2 id="viewer-title" class="viewer-title"></h2>
-      <a class="btn btn-outline btn-sm" id="viewer-open" href="#" target="_blank" rel="noopener noreferrer">Abrir en Drive</a>
-      <button class="icon-btn" id="viewer-close" type="button" aria-label="Cerrar visor"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
-    </div>
-    <div class="viewer-body">
-      <p class="viewer-loading" id="viewer-loading">Cargando documento…</p>
-      <iframe id="viewer-frame" title="Vista del certificado" allow="fullscreen"></iframe>
-    </div>
-  </dialog>
 </body>
 </html>

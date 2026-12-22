@@ -4,6 +4,22 @@
   <url>
     <loc>https://ivan-saavedra-jv25.github.io/MY_WEB/</loc>
     <lastmod>2026-12-21T09:12:51-03:00</lastmod>
+  </url>
+  <url>
+    <loc>https://ivan-saavedra-jv25.github.io/MY_WEB/sobre-mi.html</loc>
+    <lastmod>2026-12-09T17:14:47Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ivan-saavedra-jv25.github.io/MY_WEB/experiencia.html</loc>
+    <lastmod>2026-10-22T15:44:52-03:00</lastmod>
+  </url>
+  <url>
+    <loc>https://ivan-saavedra-jv25.github.io/MY_WEB/proyectos.html</loc>
+    <lastmod>2026-10-22T15:20:03-03:00</lastmod>
+  </url>
+  <url>
+    <loc>https://ivan-saavedra-jv25.github.io/MY_WEB/formacion.html</loc>
+    <lastmod>2026-12-21T09:12:51-03:00</lastmod>
     <image:image>
       <image:loc>https://ivan-saavedra-jv25.github.io/MY_WEB/assets/certificados/Platzi%20-%20Curso%20Basico%20de%20Rust%20Variables%20Ciclos%20y%20Funciones%20-%202026-12-09%20-%2015h.webp</image:loc>
     </image:image>
@@ -52,5 +68,9 @@
     <image:image>
       <image:loc>https://ivan-saavedra-jv25.github.io/MY_WEB/assets/certificados/Certificado%20EDteam%20-%20Introducci%C3%B3n%20a%20DevOps%20-%20Ivan%20Saavedra.webp</image:loc>
     </image:image>
+  </url>
+  <url>
+    <loc>https://ivan-saavedra-jv25.github.io/MY_WEB/contacto.html</loc>
+    <lastmod>2026-12-09T17:29:56Z</lastmod>
   </url>
 </urlset>

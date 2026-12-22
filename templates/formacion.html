@@ -1,0 +1,41 @@
+    <header class="container page-head reveal">
+      <h1>Formación y certificados</h1>
+      <p class="lead">Mi título profesional y los cursos con los que sigo aprendiendo desarrollo, DevOps, ciberseguridad e inteligencia artificial.</p>
+    </header>
+
+    <!-- FORMACION -->
+    <section class="container" id="formacion" aria-labelledby="t-form">
+      <article class="card glass reveal">
+        <h2 class="card-title" id="t-form"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-cap"/></svg></span> Estudios, certificaciones y cursos</h2>
+        <div class="degree" id="degree"><!--ssr:degree--><!--/ssr:degree--></div>
+        <div class="cert-overview">
+          <h3>Certificados por tipo</h3>
+          <p id="cert-total"><!--ssr:cert-total--><!--/ssr:cert-total--></p>
+          <ul class="cert-summary" id="cert-summary"><!--ssr:cert-summary--><!--/ssr:cert-summary--></ul>
+        </div>
+        <ul class="cert-grid" id="cert-grid"><!--ssr:cert-grid--><!--/ssr:cert-grid--></ul>
+        <p class="cert-more"><a id="cert-folder" href="https://drive.google.com/drive/folders/1xl1wR2X7iZ-RAEOx58qXudzahF-jucRG" target="_blank" rel="noopener noreferrer">Ver carpeta de certificados en Google Drive</a></p>
+      </article>
+
+      <!-- PLATZI -->
+      <article class="card glass reveal platzi" id="platzi" aria-labelledby="t-platzi">
+        <h2 class="card-title" id="t-platzi"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span> <span>Mi <span id="platzi-year"><!--ssr:platzi-year--><!--/ssr:platzi-year--></span> en Platzi</span></h2>
+        <ul class="cert-summary" id="platzi-stats"><!--ssr:platzi-stats--><!--/ssr:platzi-stats--></ul>
+        <h3 class="platzi-sub">Cursos con más horas de estudio</h3>
+        <ul class="platzi-courses" id="platzi-courses"><!--ssr:platzi-courses--><!--/ssr:platzi-courses--></ul>
+        <p class="platzi-note" id="platzi-note"><!--ssr:platzi-note--><!--/ssr:platzi-note--></p>
+        <p class="cert-more" id="platzi-link"><!--ssr:platzi-link--><!--/ssr:platzi-link--></p>
+      </article>
+    </section>
+
+  <dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-bar">
+      <h2 id="viewer-title" class="viewer-title"></h2>
+      <a class="btn btn-outline btn-sm" id="viewer-open" href="#" target="_blank" rel="noopener noreferrer">Abrir en Drive</a>
+      <button class="icon-btn" id="viewer-close" type="button" aria-label="Cerrar visor"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="viewer-body">
+      <p class="viewer-loading" id="viewer-loading">Cargando documento…</p>
+      <iframe id="viewer-frame" title="Vista del certificado" allow="fullscreen"></iframe>
+    </div>
+  </dialog>

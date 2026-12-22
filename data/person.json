@@ -1,0 +1,34 @@
+{
+  "@type": "Person",
+  "@id": "https://ivan-saavedra-jv25.github.io/MY_WEB/#person",
+  "name": "Iván Saavedra",
+  "url": "https://ivan-saavedra-jv25.github.io/MY_WEB/",
+  "image": "https://ivan-saavedra-jv25.github.io/MY_WEB/assets/images/og-image.png",
+  "jobTitle": "Full-Stack Developer",
+  "description": "Ingeniero en Informática con más de 8 años de experiencia en desarrollo de software, arquitecturas backend, integración de APIs y sistemas empresariales.",
+  "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "Duoc UC"
+  },
+  "knowsAbout": [
+    "Software Engineering",
+    "Full-Stack Development",
+    "Backend Development",
+    "Software Architecture",
+    "PHP",
+    "Laravel",
+    "Python",
+    "Java",
+    "Spring Boot",
+    "Angular",
+    "React",
+    "PostgreSQL",
+    "MySQL",
+    "DevOps",
+    "API Integration"
+  ],
+  "sameAs": [
+    "https://www.linkedin.com/in/ivansaavedra-dev",
+    "https://github.com/ivan-saavedra-jv25"
+  ]
+}

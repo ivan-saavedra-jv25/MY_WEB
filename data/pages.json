@@ -1,0 +1,70 @@
+{
+  "site": "https://ivan-saavedra-jv25.github.io/MY_WEB/",
+  "pages": [
+    {
+      "file": "index.html",
+      "nav": "Inicio",
+      "title": "Iván Saavedra | Ingeniero en Informática y Full-Stack Developer",
+      "description": "Iván Saavedra, Ingeniero en Informática y Full-Stack Developer en Chile. Más de 8 años de experiencia en desarrollo backend, sistemas empresariales, APIs y arquitectura de software.",
+      "ogTitle": "Iván Saavedra | Full-Stack Software Developer",
+      "ogDescription": "Ingeniero en Informática especializado en desarrollo de software, backend, sistemas empresariales e integración de APIs.",
+      "twitterTitle": "Iván Saavedra | Full-Stack Developer",
+      "twitterDescription": "Ingeniero en Informática especializado en soluciones de software empresarial.",
+      "sources": [
+        "data/person.json",
+        "data/experience.json",
+        "assets/certificados"
+      ]
+    },
+    {
+      "file": "sobre-mi.html",
+      "nav": "Sobre mí",
+      "title": "Sobre mí | Iván Saavedra, Full-Stack Developer",
+      "description": "Perfil profesional de Iván Saavedra, Ingeniero en Informática en Santiago, Chile: áreas de trabajo y tecnologías como Laravel, PHP, Python, React y Spring Boot.",
+      "sources": [
+        "data/about.json",
+        "data/areas.json",
+        "data/stack.json"
+      ]
+    },
+    {
+      "file": "experiencia.html",
+      "nav": "Experiencia",
+      "title": "Experiencia laboral | Iván Saavedra",
+      "description": "Trayectoria de Iván Saavedra como Full-Stack Developer y consultor de software: banca, ERP, automatización e integración de servicios en empresas de Chile.",
+      "sources": [
+        "data/experience.json"
+      ]
+    },
+    {
+      "file": "proyectos.html",
+      "nav": "Proyectos",
+      "title": "Proyectos de software | Iván Saavedra",
+      "description": "Proyectos de Iván Saavedra: LMS para un banco de Chile, ERP en Laravel y MySQL, plataforma de encuestas, automatización con Python y repositorios en GitHub.",
+      "sources": [
+        "data/projects.json",
+        "data/repos.json"
+      ]
+    },
+    {
+      "file": "formacion.html",
+      "nav": "Formación",
+      "title": "Formación y certificados | Iván Saavedra",
+      "description": "Estudios y certificados de Iván Saavedra: Ingeniería en Informática en Duoc UC y cursos de desarrollo, DevOps, AWS, ciberseguridad e inteligencia artificial.",
+      "sources": [
+        "data/education.json",
+        "data/platzi.json",
+        "assets/certificados"
+      ]
+    },
+    {
+      "file": "contacto.html",
+      "nav": "Contacto",
+      "title": "Contacto | Iván Saavedra, Full-Stack Developer",
+      "description": "Contacta a Iván Saavedra, Full-Stack Developer en Santiago, Chile, por correo, teléfono, LinkedIn o GitHub.",
+      "sources": [
+        "data/contact.json"
+      ]
+    }
+  ]
+}

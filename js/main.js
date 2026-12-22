@@ -384,16 +384,17 @@ async function renderRepos(config) {
 
 /* ---------- Carga de contenido ---------- */
 
+// [archivo de data/, función, elementos que pinta]: solo se carga lo que la página muestra.
 const CONTENT_SOURCES = [
-  ['about', renderAbout],
-  ['areas', renderAreas],
-  ['stack', renderStack],
-  ['projects', renderProjects],
-  ['experience', renderExperience],
-  ['education', renderEducation],
-  ['platzi', renderPlatzi],
-  ['contact', renderContact],
-  ['repos', renderRepos],
+  ['about', renderAbout, '#facts-list'],
+  ['areas', renderAreas, '#areas-list'],
+  ['stack', renderStack, '#stack-grid'],
+  ['projects', renderProjects, '#projects-featured'],
+  ['experience', renderExperience, '#experience-list'],
+  ['education', renderEducation, '#cert-grid, #cert-total'],
+  ['platzi', renderPlatzi, '#platzi-stats'],
+  ['contact', renderContact, '#contact-list, #social-list'],
+  ['repos', renderRepos, '#repo-grid'],
 ];
 
 async function initContent() {
@@ -404,7 +405,8 @@ async function initContent() {
     showDataError(error);
   }
 
-  const results = await Promise.allSettled(CONTENT_SOURCES.map(async ([name, render]) => {
+  const sources = CONTENT_SOURCES.filter(([, , selector]) => document.querySelector(selector));
+  const results = await Promise.allSettled(sources.map(async ([name, render]) => {
     await render(await loadJson(name));
   }));
   const failed = results.find((result) => result.status === 'rejected');
@@ -461,26 +463,21 @@ function initMobileMenu() {
   });
 }
 
-function initActiveLinks() {
-  const links = [...document.querySelectorAll('.main-nav a[href^="#"]')];
-  const sections = links
-    .map((link) => document.querySelector(link.getAttribute('href')))
-    .filter(Boolean);
-  if (!sections.length || !('IntersectionObserver' in window)) return;
+// Enlaces antiguos a secciones de la portada (p. ej. /MY_WEB/#formacion) llevan a su página actual.
+const LEGACY_SECTIONS = {
+  '#sobre-mi': 'sobre-mi.html',
+  '#stack': 'sobre-mi.html#stack',
+  '#formacion': 'formacion.html',
+  '#platzi': 'formacion.html#platzi',
+  '#proyectos': 'proyectos.html',
+  '#repositorios': 'proyectos.html#repositorios',
+  '#experiencia': 'experiencia.html',
+  '#contacto': 'contacto.html',
+};
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      links.forEach((link) => {
-        const active = link.getAttribute('href') === `#${entry.target.id}`;
-        link.classList.toggle('active', active);
-        if (active) link.setAttribute('aria-current', 'true');
-        else link.removeAttribute('aria-current');
-      });
-    });
-  }, { rootMargin: '-40% 0px -55% 0px' });
-
-  sections.forEach((section) => observer.observe(section));
+function redirectLegacySection() {
+  const target = document.getElementById('inicio') && LEGACY_SECTIONS[location.hash];
+  if (target) location.replace(target);
 }
 
 function initReveal() {
@@ -543,9 +540,9 @@ function initYear() {
   if (year) year.textContent = String(new Date().getFullYear());
 }
 
+redirectLegacySection();
 initTheme();
 initMobileMenu();
-initActiveLinks();
 initReveal();
 initViewer();
 initBackToTop();

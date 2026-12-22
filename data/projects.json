@@ -7,7 +7,7 @@
       "description": "Diseño y desarrollo de un LMS para un importante banco de Chile, orientado a la gestión y seguimiento de procesos de capacitación y formación de usuarios.",
       "meta": "Profesionales Trebol IT Ltda · 2025 – actual",
       "tech": ["Calidad con SonarQube", "Backend"],
-      "link": { "href": "#experiencia", "label": "Ver experiencia" }
+      "link": { "href": "experiencia.html", "label": "Ver experiencia" }
     },
     {
       "tag": "Sistema empresarial",
@@ -16,7 +16,7 @@
       "description": "Liderazgo del diseño e implementación de la arquitectura de un ERP, con buenas prácticas, estándares de calidad y lineamientos de escalabilidad y mantenibilidad.",
       "meta": "Appnet Technology · 2018 – 2023",
       "tech": ["Laravel", "MySQL", "PHP", "JavaScript"],
-      "link": { "href": "#experiencia", "label": "Ver experiencia" }
+      "link": { "href": "experiencia.html", "label": "Ver experiencia" }
     },
     {
       "tag": "Herramientas internas",
@@ -25,7 +25,7 @@
       "description": "Plataforma de encuestas con reporting y scoring, y un sistema de validación de cupones en tiempo real mediante APIs REST.",
       "meta": "Onecode Technology SpA · 2023 – 2025",
       "tech": ["Laravel", "Python", "API REST"],
-      "link": { "href": "#experiencia", "label": "Ver experiencia" }
+      "link": { "href": "experiencia.html", "label": "Ver experiencia" }
     }
   ],
   "secondary": [

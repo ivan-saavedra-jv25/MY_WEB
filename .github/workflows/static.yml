@@ -41,7 +41,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/fetch-repos.mjs
       - name: Prerender static content
-        # Escribe en index.html el contenido de data/*.json (años de experiencia incluidos) y los repositorios
+        # Genera las páginas con el contenido de data/*.json (años de experiencia incluidos) y los repositorios
         run: node scripts/prerender.mjs
       - name: Generate sitemap
         # Si falla, se publica el sitemap.xml del repositorio
